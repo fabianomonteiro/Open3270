@@ -1487,11 +1487,10 @@ namespace Open3270.TN3270
 			trace.WriteLine("::ctlr_write::" + ((DateTime.Now.Ticks - startTime) / 10000) + " " + length + " bytes");
 
 			// ResetRewrite is just : 00 00 00 00 00 f1 c2 ff ef
-			if (length == 4 &&
+			// The terminal 0xff 0xef marks the IAC EOR which triggers this call, and aren't stored in the buffer.
+			if (length == 2 &&
 				buf[start + 0] == 0xf1 &&
-				buf[start + 1] == 0xc2 &&
-				buf[start + 2] == 0xff &&
-				buf[start + 3] == 0xef)
+				buf[start + 1] == 0xc2)
 			{
 				trace.WriteLine("****Identified packet as a reset/rewrite combination. patch 29/Mar/2005 assumes more data will follow so does not notify user yet");
 				packetwasjustresetrewrite = true;

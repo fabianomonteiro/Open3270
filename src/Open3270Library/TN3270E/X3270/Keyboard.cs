@@ -2781,7 +2781,7 @@ namespace Open3270.TN3270
 					this.telnet.Trace.trace_event("  keyboard locked, string dropped. kybdlock=" + keyboardLock + "\n");
 					if (this.telnet.Config.ThrowExceptionOnLockedScreen)
 					{
-						throw new ApplicationException("Keyboard locked typing data onto screen - data was lost.  Turn of configuration option 'ThrowExceptionOnLockedScreen' to ignore this exception.");
+						throw new ApplicationException("Keyboard locked typing data onto screen - data was lost.  Turn off configuration option 'ThrowExceptionOnLockedScreen' to ignore this exception.");
 					}
 					return 0;
 				}
